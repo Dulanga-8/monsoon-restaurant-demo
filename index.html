@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Monsoon Restaurant — Kottu • Rice • Short Eats — Colombo</title>
+<meta name="description" content="Monsoon Restaurant in Colombo. Chicken Kottu, Cheese Kottu, Iced Milo, Fried Rice and Egg Hoppers — delivered across Colombo, Dehiwala, Nugegoda and Mount Lavinia." />
+<meta name="theme-color" content="#0a0a0c" />
+
+<!-- Inline SVG favicon (no external file needed) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0c'/><text x='16' y='23' font-size='19' text-anchor='middle' fill='%23e8b64c' font-family='Georgia,serif'>M</text></svg>" />
+
+<!-- Optional web fonts. Falls back to system fonts if blocked/offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================================
+   1. DESIGN TOKENS
+   ========================================================================= */
+:root{
+  --bg:        #0a0a0c;
+  --bg-2:      #0e0e12;
+  --card:      #14141a;
+  --card-2:    #1a1a21;
+  --line:      rgba(255,255,255,.075);
+  --gold:      #e8b64c;
+  --gold-2:    #f3d18b;
+  --gold-deep: #b8862b;
+  --ink:       #f6f2e9;
+  --muted:     #9d968c;
+
+  --font-display: "Playfair Display", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --radius: 18px;
+  --maxw:   1120px;
+  --nav-h:  76px;
+  --shadow: 0 30px 70px -30px rgba(0,0,0,.9);
+  --ease:   cubic-bezier(.22,1,.36,1);
+}
+
+/* =========================================================================
+   2. BASE
+   ========================================================================= */
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #16161c 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img,svg{ display:block; max-width:100%; }
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.01em;
+  margin:0;
+}
+
+p{ margin:0; }
+
+a{ color:inherit; text-decoration:none; }
+
+/* Visible focus ring everywhere (accessibility) */
+:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* Screen-reader-only helper */
+.sr-only{
+  position:absolute; width:1px; height:1px;
+  padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* Skip link */
+.skip-link{
+  position:absolute; left:16px; top:-60px; z-index:200;
+  background:var(--gold); color:#1a1206;
+  padding:10px 18px; border-radius:10px;
+  font-weight:600; font-size:.9rem;
+  transition:top .25s var(--ease);
+}
+.skip-link:focus{ top:16px; }
+
+/* Subtle film-grain overlay for the premium editorial feel */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:45;
+  pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================================
+   3. LAYOUT HELPERS
+   ========================================================================= */
+.container{
+  width:100%;
+  max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:24px;
+}
+
+.section{
+  position:relative;
+  padding-block:clamp(72px,9vw,120px);
+}
+
+.eyebrow{
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+  margin-bottom:14px;
+}
+
+.section__head{ max-width:660px; margin-bottom:52px; }
+
+.section__head h2{
+  font-size:clamp(2rem,4.6vw,3.1rem);
+  margin-bottom:16px;
+}
+.section__head h2 em{
+  font-style:italic;
+  color:var(--gold-2);
+}
+
+.lede{
+  color:var(--muted);
+  font-size:1.02rem;
+  max-width:56ch;
+}
+
+/* =========================================================================
+   4. BUTTONS
+   ========================================================================= */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 26px;
+  border-radius:100px;
+  font-family:var(--font-body);
+  font-size:.94rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease),
+             background-color .3s, color .3s, border-color .3s;
+  will-change:transform;
+}
+.btn:active{ transform:scale(.97); }
+
+.btn--primary{
+  background:linear-gradient(135deg, var(--gold-2), var(--gold) 45%, var(--gold-deep));
+  color:#1a1206;
+  box-shadow:0 16px 36px -16px rgba(232,182,76,.7);
+}
+.btn--primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 22px 46px -16px rgba(232,182,76,.85);
+}
+
+.btn--ghost{
+  background:rgba(255,255,255,.03);
+  border-color:rgba(232,182,76,.32);
+  color:var(--gold-2);
+}
+.btn--ghost:hover{
+  background:rgba(232,182,76,.1);
+  border-color:rgba(232,182,76,.6);
+  transform:translateY(-2px);
+}
+
+/* =========================================================================
+   5. NAVIGATION
+   ========================================================================= */
+.nav{
+  position:sticky; top:0; z-index:50;
+  height:var(--nav-h);
+  display:flex; align-items:center;
+  background:rgba(10,10,12,.5);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:background .35s, border-color .35s;
+}
+.nav.scrolled{
+  background:rgba(10,10,12,.92);
+  border-bottom-color:var(--line);
+}
+
+.nav__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  width:100%;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.brand__mark{
+  width:38px; height:38px;
+  display:grid; place-items:center;
+  border-radius:11px;
+  background:linear-gradient(140deg, var(--gold-2), var(--gold-deep));
+  color:#1a1206;
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  font-weight:700;
+  box-shadow:0 8px 22px -10px rgba(232,182,76,.8);
+}
+.brand__text{
+  font-family:var(--font-display);
+  font-size:1.12rem;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.brand__text span{
+  color:var(--muted);
+  font-size:.82rem;
+  font-family:var(--font-body);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  display:block;
+  line-height:1;
+  margin-top:3px;
+}
+
+.nav__links{
+  display:flex;
+  align-items:center;
+  gap:34px;
+  list-style:none;
+  margin:0; padding:0;
+}
+.nav__links a{
+  position:relative;
+  font-size:.9rem;
+  color:var(--muted);
+  transition:color .3s;
+  padding-block:6px;
+}
+.nav__links a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:0;
+  width:100%; height:1px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.nav__links a:hover{ color:var(--ink); }
+.nav__links a:hover::after{
+  transform:scaleX(1);
+  transform-origin:left;
+}
+
+.nav__cta{ padding:11px 22px; font-size:.88rem; }
+
+/* =========================================================================
+   6. HERO
+   ========================================================================= */
+.hero{
+  position:relative;
+  padding-block:clamp(64px,9vw,110px) clamp(60px,8vw,96px);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(58% 60% at 76% 26%, rgba(232,182,76,.13), transparent 68%),
+    radial-gradient(46% 46% at 12% 84%, rgba(232,182,76,.07), transparent 70%);
+  pointer-events:none;
+}
+
+.hero__inner{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:clamp(32px,5vw,64px);
+}
+
+.hero h1{
+  font-size:clamp(2.6rem,7vw,4.6rem);
+  margin-bottom:22px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold-2);
+  display:block;
+}
+
+.hero__sub{
+  color:var(--muted);
+  font-size:1.05rem;
+  max-width:48ch;
+  margin-bottom:34px;
+}
+
+.hero__actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:44px;
+}
+
+.hero__meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  padding-top:26px;
+  border-top:1px solid var(--line);
+}
+.hero__meta div{ min-width:96px; }
+.hero__meta dt{
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.hero__meta dd{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  color:var(--gold-2);
+}
+
+/* --- Decorative plate --- */
+.hero__art{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:380px;
+}
+.plate{
+  position:relative;
+  width:min(340px,74vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #24242d, #0f0f13 72%);
+  border:1px solid rgba(232,182,76,.22);
+  display:grid;
+  place-items:center;
+  box-shadow:
+    inset 0 0 70px rgba(0,0,0,.85),
+    0 46px 90px -46px rgba(232,182,76,.45);
+  animation:float 8s ease-in-out infinite;
+}
+.plate__ring{
+  position:absolute; inset:11%;
+  border-radius:50%;
+  border:1px solid rgba(232,182,76,.16);
+}
+.plate__ring--dashed{
+  inset:0;
+  border:1px dashed rgba(232,182,76,.3);
+  animation:spin 44s linear infinite;
+}
+.plate__core{
+  font-family:var(--font-display);
+  font-size:4.6rem;
+  color:var(--gold);
+  text-shadow:0 0 44px rgba(232,182,76,.55);
+}
+
+.steam{
+  position:absolute;
+  width:6px; height:92px;
+  border-radius:50%;
+  background:linear-gradient(to top, rgba(232,182,76,.34), transparent);
+  filter:blur(3px);
+  animation:steam 4.4s ease-in-out infinite;
+}
+.steam.s1{ left:41%; top:10%; animation-delay:0s; }
+.steam.s2{ left:50%; top:5%;  height:118px; animation-delay:1.4s; }
+.steam.s3{ left:59%; top:10%; animation-delay:2.8s; }
+
+/* =========================================================================
+   7. MARQUEE
+   ========================================================================= */
+.marquee{
+  position:relative;
+  overflow:hidden;
+  padding:18px 0;
+  border-block:1px solid var(--line);
+  background:rgba(255,255,255,.015);
+}
+.marquee__track{
+  display:flex;
+  gap:34px;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+  font-family:var(--font-display);
+  font-size:clamp(1.1rem,2.4vw,1.5rem);
+  color:var(--gold-2);
+  opacity:.5;
+  white-space:nowrap;
+}
+.marquee__track i{ font-style:normal; color:var(--gold); }
+.marquee:hover .marquee__track{ animation-play-state:paused; }
+
+/* =========================================================================
+   8. MENU
+   ========================================================================= */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:18px;
+}
+
+.menu-card{
+  position:relative;
+  overflow:hidden;
+  padding:28px 26px;
+  border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(255,255,255,.038), rgba(255,255,255,.008));
+  border:1px solid var(--line);
+  transition:transform .45s var(--ease), border-color .45s, box-shadow .45s;
+}
+.menu-card::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(120% 80% at 50% 0%, rgba(232,182,76,.16), transparent 62%);
+  opacity:0;
+  transition:opacity .45s;
+}
+.menu-card > *{ position:relative; z-index:1; }
+
+.menu-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(232,182,76,.4);
+  box-shadow:0 28px 60px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(232,182,76,.09);
+}
+.menu-card:hover::before{ opacity:1; }
+
+.menu-card__top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:12px;
+}
+.menu-card h3{
+  font-size:1.32rem;
+  font-weight:600;
+}
+.price{
+  flex-shrink:0;
+  font-family:var(--font-display);
+  font-size:1.05rem;
+  color:var(--gold);
+  padding:5px 13px;
+  border-radius:100px;
+  border:1px solid rgba(232,182,76,.28);
+  background:rgba(232,182,76,.07);
+  white-space:nowrap;
+}
+.menu-card__desc{
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.6;
+}
+
+/* =========================================================================
+   9. DELIVERY
+   ========================================================================= */
+.delivery{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:clamp(28px,5vw,64px);
+  align-items:start;
+}
+
+.zone-list{
+  list-style:none;
+  margin:0; padding:0;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+}
+.zone{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 24px;
+  border-bottom:1px solid var(--line);
+  transition:background .35s, padding-left .35s var(--ease);
+}
+.zone:last-child{ border-bottom:0; }
+.zone:hover{
+  background:rgba(232,182,76,.055);
+  padding-left:32px;
+}
+.zone__name{
+  font-size:.98rem;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.zone__name::before{
+  content:"";
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--gold);
+  opacity:.65;
+  flex-shrink:0;
+}
+.zone__fee{
+  font-family:var(--font-display);
+  color:var(--gold-2);
+  font-size:1.02rem;
+  white-space:nowrap;
+}
+
+.delivery__note{
+  padding:26px;
+  border-radius:var(--radius);
+  border:1px solid rgba(232,182,76,.2);
+  background:linear-gradient(160deg, rgba(232,182,76,.09), rgba(232,182,76,.015));
+}
+.delivery__note h3{
+  font-size:1.18rem;
+  margin-bottom:12px;
+  color:var(--gold-2);
+}
+.delivery__note p{
+  color:var(--muted);
+  font-size:.92rem;
+}
+.delivery__note p + p{ margin-top:12px; }
+
+/* =========================================================================
+   10. OFFERS
+   ========================================================================= */
+.offer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:20px;
+}
+
+.offer{
+  position:relative;
+  overflow:hidden;
+  padding:36px 32px;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:linear-gradient(150deg, rgba(255,255,255,.04), rgba(255,255,255,.008));
+  transition:transform .45s var(--ease), border-color .45s, box-shadow .45s;
+}
+.offer::after{
+  content:"";
+  position:absolute;
+  right:-40px; top:-40px;
+  width:180px; height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(232,182,76,.22), transparent 68%);
+  transition:transform .6s var(--ease);
+}
+.offer:hover{
+  transform:translateY(-7px);
+  border-color:rgba(232,182,76,.42);
+  box-shadow:0 30px 64px -30px rgba(0,0,0,.95);
+}
+.offer:hover::after{ transform:scale(1.35); }
+
+.offer__num{
+  position:relative;
+  font-family:var(--font-display);
+  font-size:.8rem;
+  letter-spacing:.2em;
+  color:var(--gold);
+  opacity:.8;
+  margin-bottom:18px;
+  display:block;
+}
+.offer h3{
+  position:relative;
+  font-size:1.7rem;
+  margin-bottom:12px;
+}
+.offer__desc{
+  position:relative;
+  color:var(--muted);
+  font-size:.95rem;
+  margin-bottom:22px;
+}
+.offer__price{
+  position:relative;
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  font-family:var(--font-display);
+  font-size:1.9rem;
+  color:var(--gold);
+}
+.offer__price small{
+  font-family:var(--font-body);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* =========================================================================
+   11. CONTACT / FOOTER
+   ========================================================================= */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:32px;
+  padding-bottom:48px;
+  border-bottom:1px solid var(--line);
+}
+.contact-grid h3{
+  font-size:.74rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-family:var(--font-body);
+  font-weight:600;
+  margin-bottom:16px;
+}
+.contact-grid p,
+.contact-grid a{
+  color:var(--muted);
+  font-size:.94rem;
+  line-height:1.9;
+  display:block;
+}
+.contact-grid a:hover{ color:var(--gold-2); }
+
+.footer__bottom{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  padding-top:28px;
+  font-size:.82rem;
+  color:var(--muted);
+}
+
+/* =========================================================================
+   12. CHAT WIDGET
+   ========================================================================= */
+.chat-launcher{
+  position:fixed;
+  right:22px; bottom:22px;
+  z-index:100;
+  width:60px; height:60px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  color:#1a1206;
+  background:linear-gradient(140deg, var(--gold-2), var(--gold) 50%, var(--gold-deep));
+  box-shadow:0 16px 38px -12px rgba(232,182,76,.75);
+  transition:transform .3s var(--ease), box-shadow .3s;
+}
+.chat-launcher:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 22px 48px -12px rgba(232,182,76,.9);
+}
+.chat-launcher:active{ transform:scale(.95); }
+
+/* Pulsing ring */
+.chat-launcher::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:50%;
+  border:2px solid rgba(232,182,76,.55);
+  animation:pulse 2.6s ease-out infinite;
+  pointer-events:none;
+}
+.chat-launcher[aria-expanded="true"]::after{ animation:none; opacity:0; }
+
+.chat-launcher svg{ width:26px; height:26px; }
+
+.chat-panel{
+  position:fixed;
+  right:22px; bottom:94px;
+  z-index:100;
+  width:min(380px, calc(100vw - 32px));
+  height:min(560px, calc(100vh - 130px));
+  display:flex;
+  flex-direction:column;
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--bg-2);
+  border:1px solid rgba(232,182,76,.22);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(0,0,0,.5);
+
+  /* Hidden state */
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(18px) scale(.96);
+  transform-origin:bottom right;
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+}
+.chat-panel.open{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility 0s;
+}
+
+/* --- Header --- */
+.chat-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 18px;
+  background:linear-gradient(120deg, rgba(232,182,76,.16), rgba(232,182,76,.04));
+  border-bottom:1px solid rgba(232,182,76,.18);
+  flex-shrink:0;
+}
+.chat-head__avatar{
+  width:38px; height:38px;
+  border-radius:11px;
+  display:grid; place-items:center;
+  background:linear-gradient(140deg, var(--gold-2), var(--gold-deep));
+  color:#1a1206;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.05rem;
+  flex-shrink:0;
+}
+.chat-head__text{ flex:1; min-width:0; }
+.chat-head__title{
+  font-family:var(--font-display);
+  font-size:1rem;
+  line-height:1.2;
+}
+.chat-head__status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:.74rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+.status-dot{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 8px #4ade80;
+  animation:blink 2.2s ease-in-out infinite;
+}
+.chat-close{
+  width:34px; height:34px;
+  display:grid; place-items:center;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:rgba(255,255,255,.05);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .25s, border-color .25s, transform .25s;
+  flex-shrink:0;
+}
+.chat-close:hover{
+  background:rgba(232,182,76,.16);
+  border-color:rgba(232,182,76,.35);
+  transform:rotate(90deg);
+}
+
+/* --- Message area --- */
+.chat-log{
+  flex:1;
+  overflow-y:auto;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  scroll-behavior:smooth;
+}
+.chat-log::-webkit-scrollbar{ width:6px; }
+.chat-log::-webkit-scrollbar-thumb{
+  background:rgba(232,182,76,.25);
+  border-radius:100px;
+}
+.chat-log::-webkit-scrollbar-track{ background:transparent; }
+
+.msg{
+  max-width:84%;
+  padding:11px 15px;
+  border-radius:15px;
+  font-size:.9rem;
+  line-height:1.55;
+  word-wrap:break-word;
+  overflow-wrap:anywhere;
+  animation:msgIn .32s var(--ease) both;
+}
+.msg--bot{
+  align-self:flex-start;
+  background:var(--card-2);
+  border:1px solid var(--line);
+  border-bottom-left-radius:5px;
+  color:var(--ink);
+}
+.msg--user{
+  align-self:flex-end;
+  background:linear-gradient(135deg, var(--gold-2), var(--gold));
+  color:#1a1206;
+  font-weight:500;
+  border-bottom-right-radius:5px;
+}
+.msg--error{
+  background:rgba(220,80,80,.12);
+  border-color:rgba(220,80,80,.35);
+  color:#ffb4b4;
+}
+
+/* Typing indicator */
+.typing{
+  display:inline-flex;
+  gap:5px;
+  align-items:center;
+  padding:3px 0;
+}
+.typing span{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  animation:dot 1.3s infinite ease-in-out;
+}
+.typing span:nth-child(2){ animation-delay:.18s; }
+.typing span:nth-child(3){ animation-delay:.36s; }
+
+/* --- Input row --- */
+.chat-form{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px;
+  border-top:1px solid var(--line);
+  background:var(--bg-2);
+  flex-shrink:0;
+}
+.chat-input{
+  flex:1;
+  min-width:0;
+  padding:12px 16px;
+  border-radius:100px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:.9rem;
+  transition:border-color .25s, background .25s;
+}
+.chat-input::placeholder{ color:#6b655e; }
+.chat-input:focus{
+  outline:none;
+  border-color:rgba(232,182,76,.55);
+  background:#181820;
+}
+
+.chat-send{
+  width:44px; height:44px;
+  flex-shrink:0;
+  display:grid; place-items:center;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  color:#1a1206;
+  background:linear-gradient(135deg, var(--gold-2), var(--gold-deep));
+  transition:transform .25s var(--ease), opacity .25s, box-shadow .25s;
+}
+.chat-send:hover:not(:disabled){
+  transform:scale(1.08);
+  box-shadow:0 10px 26px -10px rgba(232,182,76,.85);
+}
+.chat-send:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.chat-send svg{ width:18px; height:18px; }
+
+/* =========================================================================
+   13. SCROLL-REVEAL ANIMATION
+   ========================================================================= */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+  transition-delay:var(--d, 0s);
+}
+.reveal.in{
+  opacity:1;
+  transform:none;
+}
+
+/* Staggered delays for grid children */
+.menu-grid .reveal:nth-child(1){ --d:.04s; }
+.menu-grid .reveal:nth-child(2){ --d:.12s; }
+.menu-grid .reveal:nth-child(3){ --d:.20s; }
+.menu-grid .reveal:nth-child(4){ --d:.28s; }
+.menu-grid .reveal:nth-child(5){ --d:.36s; }
+
+.zone-list .reveal:nth-child(1){ --d:.04s; }
+.zone-list .reveal:nth-child(2){ --d:.10s; }
+.zone-list .reveal:nth-child(3){ --d:.16s; }
+.zone-list .reveal:nth-child(4){ --d:.22s; }
+.zone-list .reveal:nth-child(5){ --d:.28s; }
+
+.offer-grid .reveal:nth-child(1){ --d:.06s; }
+.offer-grid .reveal:nth-child(2){ --d:.18s; }
+
+/* Hero entrance animations (run on page load) */
+.fade-up{
+  opacity:0;
+  animation:fadeUp .95s var(--ease) forwards;
+}
+.fade-up.d1{ animation-delay:.08s; }
+.fade-up.d2{ animation-delay:.18s; }
+.fade-up.d3{ animation-delay:.28s; }
+.fade-up.d4{ animation-delay:.40s; }
+.fade-up.d5{ animation-delay:.52s; }
+
+/* =========================================================================
+   14. KEYFRAMES
+   ========================================================================= */
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(26px); }
+  to  { opacity:1; transform:none; }
+}
+@keyframes msgIn{
+  from{ opacity:0; transform:translateY(8px) scale(.97); }
+  to  { opacity:1; transform:none; }
+}
+@keyframes dot{
+  0%,60%,100%{ transform:translateY(0); opacity:.45; }
+  30%        { transform:translateY(-5px); opacity:1; }
+}
+@keyframes pulse{
+  0%  { transform:scale(1);   opacity:.65; }
+  100%{ transform:scale(1.9); opacity:0; }
+}
+@keyframes spin{
+  to{ transform:rotate(360deg); }
+}
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%    { transform:translateY(-14px); }
+}
+@keyframes steam{
+  0%  { opacity:0; transform:translateY(18px) scaleX(1); }
+  30% { opacity:.85; }
+  100%{ opacity:0; transform:translateY(-54px) scaleX(1.7); }
+}
+@keyframes marquee{
+  to{ transform:translateX(-50%); }
+}
+@keyframes blink{
+  0%,100%{ opacity:1; }
+  50%    { opacity:.35; }
+}
+
+/* =========================================================================
+   15. RESPONSIVE
+   ========================================================================= */
+@media (max-width: 940px){
+  .hero__inner{
+    grid-template-columns:1fr;
+    text-align:left;
+  }
+  .hero__art{ order:-1; min-height:300px; }
+  .plate{ width:min(260px,62vw); }
+  .plate__core{ font-size:3.4rem; }
+
+  .delivery{ grid-template-columns:1fr; }
+}
+
+@media (max-width: 680px){
+  .nav__links{ display:none; }
+  .nav__cta{ padding:10px 18px; }
+  .brand__text span{ display:none; }
+
+  .hero__meta{ gap:20px; }
+  .section{ padding-block:64px; }
+
+  .chat-panel{
+    right:12px; left:12px;
+    bottom:86px;
+    width:auto;
+    height:min(74vh, 560px);
+  }
+  .chat-launcher{ right:16px; bottom:16px; }
+}
+
+/* =========================================================================
+   16. REDUCED MOTION
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{ opacity:1; transform:none; }
+  .fade-up{ opacity:1; }
+}
+</style>
+</head>
+
+<body id="top">
+
+<a class="skip-link" href="#menu">Skip to menu</a>
+
+<!-- ===================================================================
+     NAVIGATION
+     =================================================================== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+
+    <a class="brand" href="#top" aria-label="Monsoon Restaurant — home">
+      <span class="brand__mark" aria-hidden="true">M</span>
+      <span class="brand__text">
+        Monsoon
+        <span>Restaurant</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="btn btn--ghost nav__cta" type="button" data-chat-open>
+      Chat to order
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- =================================================================
+       HERO
+       ================================================================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+
+      <div class="hero__copy">
+        <p class="eyebrow fade-up d1">Colombo • Kottu • Rice • Short Eats</p>
+
+        <h1 id="hero-title" class="fade-up d2">
+          Monsoon
+          <em>Restaurant</em>
+        </h1>
+
+        <p class="hero__sub fade-up d3">
+          Wok-tossed kottu, steaming rice and short eats — chopped fresh to order
+          and delivered hot across Colombo.
+        </p>
+
+        <div class="hero__actions fade-up d4">
+          <a class="btn btn--primary" href="#menu">View the menu</a>
+          <button class="btn btn--ghost" type="button" data-chat-open>
+            Chat to order
+          </button>
+        </div>
+
+        <dl class="hero__meta fade-up d5">
+          <div>
+            <dt>Open daily</dt>
+            <dd>10am – 10pm</dd>
+          </div>
+          <div>
+            <dt>Delivery from</dt>
+            <dd>LKR 200</dd>
+          </div>
+          <div>
+            <dt>Lunch combo</dt>
+            <dd>LKR 1000</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Decorative plate — purely visual -->
+      <div class="hero__art" aria-hidden="true">
+        <div class="plate">
+          <span class="plate__ring"></span>
+          <span class="plate__ring plate__ring--dashed"></span>
+          <span class="plate__core">M</span>
+        </div>
+        <span class="steam s1"></span>
+        <span class="steam s2"></span>
+        <span class="steam s3"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================================================================
+       MARQUEE
+       ================================================================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Kottu</span><i>•</i>
+      <span>Rice</span><i>•</i>
+      <span>Short Eats</span><i>•</i>
+      <span>Colombo</span><i>•</i>
+      <span>Kottu</span><i>•</i>
+      <span>Rice</span><i>•</i>
+      <span>Short Eats</span><i>•</i>
+      <span>Colombo</span><i>•</i>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MENU
+       ================================================================= -->
+  <section class="section" id="menu" aria-labelledby="menu-title">
+    <div class="container">
+
+      <header class="section__head reveal">
+        <p class="eyebrow">The Menu</p>
+        <h2 id="menu-title">Straight off the <em>griddle</em></h2>
+        <p class="lede">
+          Everything is chopped, tossed and plated to order. Prices in Sri Lankan Rupees.
+        </p>
+      </header>
+
+      <div class="menu-grid">
+
+        <article class="menu-card reveal">
+          <div class="menu-card__top">
+            <h3>Chicken Kottu</h3>
+            <span class="price">LKR 850</span>
+          </div>
+          <p class="menu-card__desc">
+            Shredded godhamba roti wok-tossed with chicken, egg, leeks and our house curry sauce.
+          </p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="menu-card__top">
+            <h3>Cheese Kottu</h3>
+            <span class="price">LKR 1050</span>
+          </div>
+          <p class="menu-card__desc">
+            Our signature kottu loaded with melted cheese for an extra-rich, indulgent plate.
+          </p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="menu-card__top">
+            <h3>Iced Milo</h3>
+            <span class="price">LKR 350</span>
+          </div>
+          <p class="menu-card__desc">
+            Cold, frothy and generously poured — the classic Sri Lankan pick-me-up.
+          </p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="menu-card__top">
+            <h3>Chicken Fried Rice</h3>
+            <span class="price">LKR 900</span>
+          </div>
+          <p class="menu-card__desc">
+            Day-fresh rice stir-fried with chicken, spring onion and a hint of soy.
+          </p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="menu-card__top">
+            <h3>Egg Hopper</h3>
+            <span class="price">LKR 150</span>
+          </div>
+          <p class="menu-card__desc">
+            Crisp-edged bowl-shaped hopper with a soft egg at the centre.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       DELIVERY
+       ================================================================= -->
+  <section class="section" id="delivery" aria-labelledby="delivery-title">
+    <div class="container">
+
+      <header class="section__head reveal">
+        <p class="eyebrow">Delivery Zones</p>
+        <h2 id="delivery-title">Where we <em>deliver</em></h2>
+        <p class="lede">
+          Flat delivery fees by area — no hidden charges.
+        </p>
+      </header>
+
+      <div class="delivery">
+
+        <ul class="zone-list reveal">
+          <li class="zone reveal">
+            <span class="zone__name">Colombo 03</span>
+            <span class="zone__fee">LKR 200</span>
+          </li>
+          <li class="zone reveal">
+            <span class="zone__name">Colombo 05</span>
+            <span class="zone__fee">LKR 250</span>
+          </li>
+          <li class="zone reveal">
+            <span class="zone__name">Dehiwala</span>
+            <span class="zone__fee">LKR 350</span>
+          </li>
+          <li class="zone reveal">
+            <span class="zone__name">Nugegoda</span>
+            <span class="zone__fee">LKR 300</span>
+          </li>
+          <li class="zone reveal">
+            <span class="zone__name">Mount Lavinia</span>
+            <span class="zone__fee">LKR 400</span>
+          </li>
+        </ul>
+
+        <aside class="delivery__note reveal">
+          <h3>Good to know</h3>
+          <p>
+            Orders above <strong>LKR 2500</strong> within Colombo get
+            <strong>free delivery</strong>.
+          </p>
+          <p>
+            Delivery times vary by zone. Message the assistant for an estimate
+            before you order.
+          </p>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       OFFERS
+       ================================================================= -->
+  <section class="section" id="offers" aria-labelledby="offers-title">
+    <div class="container">
+
+      <header class="section__head reveal">
+        <p class="eyebrow">Current Offers</p>
+        <h2 id="offers-title">Running <em>right now</em></h2>
+        <p class="lede">
+          Two ways to save today.
+        </p>
+      </header>
+
+      <div class="offer-grid">
+
+        <article class="offer reveal">
+          <span class="offer__num">01</span>
+          <h3>Lunch Combo</h3>
+          <p class="offer__desc">
+            Kottu + Drink for <strong>LKR 1000</strong>. Available 12pm – 3pm.
+          </p>
+          <p class="offer__price">
+            LKR 1000 <small>12pm – 3pm</small>
+          </p>
+        </article>
+
+        <article class="offer reveal">
+          <span class="offer__num">02</span>
+          <h3>Free Delivery</h3>
+          <p class="offer__desc">
+            Orders above <strong>LKR 2500</strong> within Colombo.
+          </p>
+          <p class="offer__price">
+            LKR 0 <small>Orders above 2500</small>
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       CONTACT / FOOTER
+       ================================================================= -->
+  <footer class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+
+      <header class="section__head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Are you <em>hungry</em></h2>
+      </header>
+
+      <div class="contact-grid reveal">
+
+        <div>
+          <h3>Location</h3>
+          <p>Colombo,<br />Sri Lanka</p>
+        </div>
+
+        <div>
+          <h3>Hours</h3>
+          <p>Open daily<br />10:00 AM – 10:00 PM</p>
+        </div>
+
+        <div>
+          <h3>Order</h3>
+          <p>
+            <a href="#" data-chat-open>Chat with the assistant</a>
+            <a href="#menu">Browse the menu</a>
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <p>
+            <a href="#menu">Menu</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#offers">Offers</a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year">2025</span> Monsoon Restaurant.</span>
+        <span>Kottu • Rice • Short Eats — Colombo</span>
+      </div>
+
+    </div>
+  </footer>
+
+</main>
+
+<!-- ===================================================================
+     FLOATING AI CHAT WIDGET
+     =================================================================== -->
+
+<!-- Launcher button -->
+<button class="chat-launcher"
+        id="chat-launcher"
+        type="button"
+        aria-label="Open chat with Monsoon Assistant"
+        aria-expanded="false"
+        aria-controls="chat-panel">
+  <!-- Chat bubble icon -->
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true" focusable="false">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<!-- Chat panel -->
+<section class="chat-panel"
+         id="chat-panel"
+         aria-label="Monsoon Assistant chat"
+         aria-hidden="true">
+
+  <!-- Header -->
+  <header class="chat-head">
+    <div class="chat-head__avatar" aria-hidden="true">M</div>
+    <div class="chat-head__text">
+      <div class="chat-head__title">Monsoon Assistant</div>
+      <div class="chat-head__status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Online — ask about menu, delivery &amp; offers</span>
+      </div>
+    </div>
+    <button class="chat-close"
+            id="chat-close"
+            type="button"
+            aria-label="Close chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round"
+           width="16" height="16" aria-hidden="true" focusable="false">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Messages -->
+  <div class="chat-log"
+       id="chat-log"
+       role="log"
+       aria-live="polite"
+       aria-atomic="false"
+       aria-label="Conversation with Monsoon Assistant"></div>
+
+  <!-- Input -->
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <label class="sr-only" for="chat-input">Type your message</label>
+    <input class="chat-input"
+           id="chat-input"
+           name="message"
+           type="text"
+           placeholder="Ask about the menu, delivery…"
+           maxlength="500"
+           autocomplete="off"
+           enterkeyhint="send" />
+    <button class="chat-send" id="chat-send" type="submit" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" focusable="false">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+    </button>
+  </form>
+
+</section>
+
+<!-- ===================================================================
+     JAVASCRIPT
+     =================================================================== -->
+<script>
+(function () {
+  "use strict";
+
+  /* ===================================================================
+     1. CONFIGURATION  ← CHANGE THIS ONE LINE WHEN YOU DEPLOY
+     ===================================================================
+
+     Local n8n (n8n running on your machine, test webhook node in
+     "Listen for test event" mode):
+         http://localhost:5678/webhook/restaurant-chat
+
+     n8n behind a Cloudflare Tunnel:
+         https://your-tunnel-name.trycloudflare.com/webhook/restaurant-chat
+
+     n8n deployed (e.g. Railway / Render / VPS):
+         https://your-n8n-host.com/webhook/restaurant-chat
+  */
+  const WEBHOOK_URL = "https://quantitative-panels-commerce-instrument.trycloudflare.com/webhook/restaurant-chat";
+
+  /* How long to wait for the bot before giving up (milliseconds). */
+  const REQUEST_TIMEOUT_MS = 20000;
+
+  /* First message shown when the chat is opened for the first time. */
+  const GREETING =
+    "Ayubowan! 👋 Welcome to Monsoon Restaurant. " +
+    "I can help with our menu, delivery fees, and today's offers — what would you like to know?";
+
+  /* Error message shown when the webhook can't be reached. */
+  const ERROR_MESSAGE =
+    "Sorry — I couldn't reach the kitchen just now. Please check your connection and try again.";
+
+  /* ===================================================================
+     2. ELEMENT REFERENCES
+     =================================================================== */
+  const launcher = document.getElementById("chat-launcher");
+  const panel    = document.getElementById("chat-panel");
+  const closeBtn = document.getElementById("chat-close");
+  const log      = document.getElementById("chat-log");
+  const form     = document.getElementById("chat-form");
+  const input    = document.getElementById("chat-input");
+  const sendBtn  = document.getElementById("chat-send");
+
+  /* ===================================================================
+     3. CHAT STATE
+     =================================================================== */
+  let hasOpened = false;   // has the greeting been shown yet?
+  let isBusy    = false;   // is a request currently in flight?
+
+  /* ===================================================================
+     4. OPEN / CLOSE THE CHAT PANEL
+     =================================================================== */
+  function openChat() {
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    launcher.setAttribute("aria-expanded", "true");
+    launcher.setAttribute("aria-label", "Close chat with Monsoon Assistant");
+
+    /* Show the greeting the first time the panel opens. */
+    if (!hasOpened) {
+      hasOpened = true;
+      appendMessage(GREETING, "bot");
+    }
+
+    /* Move focus into the input once the panel has finished animating. */
+    window.setTimeout(function () {
+      input.focus();
+    }, 320);
+  }
+
+  function closeChat() {
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.setAttribute("aria-label", "Open chat with Monsoon Assistant");
+    launcher.focus(); /* return focus to where the user came from */
+  }
+
+  launcher.addEventListener("click", function () {
+    if (panel.classList.contains("open")) {
+      closeChat();
+    } else {
+      openChat();
+    }
+  });
+
+  closeBtn.addEventListener("click", closeChat);
+
+  /* Escape closes the panel. */
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && panel.classList.contains("open")) {
+      closeChat();
+    }
+  });
+
+  /* Any element with [data-chat-open] opens the chat. */
+  document.querySelectorAll("[data-chat-open]").forEach(function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+      openChat();
+    });
+  });
+
+  /* ===================================================================
+     5. RENDERING MESSAGES
+     =================================================================== */
+
+  /**
+   * Append a message bubble to the log.
+   * @param {string} text - the message text
+   * @param {"user"|"bot"} who - who sent it
+   * @param {string} [extraClass] - optional extra CSS class
+   */
+  function appendMessage(text, who, extraClass) {
+    const bubble = document.createElement("div");
+    bubble.className = "msg msg--" + who + (extraClass ? " " + extraClass : "");
+
+    /* textContent (not innerHTML) — keeps the response safe from HTML injection */
+    bubble.textContent = text;
+
+    log.appendChild(bubble);
+    scrollToBottom();
+    return bubble;
+  }
+
+  /** Show the animated "Typing…" placeholder and return its element. */
+  function showTyping() {
+    const bubble = document.createElement("div");
+    bubble.className = "msg msg--bot msg--typing";
+    bubble.setAttribute("role", "status");
+
+    /* Static markup — safe to use innerHTML here. */
+    bubble.innerHTML =
+      '<span class="typing" aria-hidden="true">' +
+        "<span></span><span></span><span></span>" +
+      "</span>" +
+      '<span class="sr-only">Assistant is typing…</span>';
+
+    log.appendChild(bubble);
+    scrollToBottom();
+    return bubble;
+  }
+
+  /** Remove an element (used to clear the typing placeholder). */
+  function removeElement(el) {
+    if (el && el.parentNode) {
+      el.parentNode.removeChild(el);
+    }
+  }
+
+  /** Keep the conversation scrolled to the newest message. */
+  function scrollToBottom() {
+    window.requestAnimationFrame(function () {
+      log.scrollTop = log.scrollHeight;
+    });
+  }
+
+  /* ===================================================================
+     6. TALKING TO THE WEBHOOK
+     =================================================================== */
+
+  /**
+   * Send the user's message to the n8n webhook and display the reply.
+   * Request body:  { "message": "<user text>" }
+   * Expected JSON: { "reply": "<bot response text>" }
+   */
+  async function sendToWebhook(userText) {
+    isBusy = true;
+    sendBtn.disabled = true;
+
+    const typingBubble = showTyping();
+
+    /* Abort the request if the bot takes too long. */
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(function () {
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userText }),
+        signal: controller.signal
+      });
+
+      window.clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        throw new Error("Webhook responded with HTTP " + response.status);
+      }
+
+      const data = await response.json();
+
+      /*
+       * Read the reply. We check a few common key names so the widget keeps
+       * working if you change the n8n node's output shape later.
+       */
+      const reply =
+        (data && (data.reply || data.output || data.text || data.message)) ||
+        "";
+
+      removeElement(typingBubble);
+
+      if (reply) {
+        appendMessage(String(reply), "bot");
+      } else {
+        appendMessage(
+          "I got an empty response from the kitchen. Could you try asking again?",
+          "bot"
+        );
+      }
+    } catch (error) {
+      window.clearTimeout(timeoutId);
+      removeElement(typingBubble);
+
+      /* Friendly error bubble in the UI … */
+      appendMessage(ERROR_MESSAGE, "bot", "msg--error");
+
+      /* … and the technical detail in the console for debugging. */
+      console.error("[Monsoon chat] Request failed:", error);
+    } finally {
+      isBusy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  /* ===================================================================
+     7. FORM HANDLING (Enter key + Send button)
+     =================================================================== */
+  form.addEventListener("submit", function (event) {
+    event.preventDefault(); /* the form's submit event covers the Enter key too */
+
+    if (isBusy) return;
+
+    const text = input.value.trim();
+    if (!text) return;
+
+    /* 1. Show the user's message immediately. */
+    appendMessage(text, "user");
+
+    /* 2. Clear the input. */
+    input.value = "";
+
+    /* 3. Send it to the webhook. */
+    sendToWebhook(text);
+  });
+
+  /* ===================================================================
+     8. PAGE POLISH
+     =================================================================== */
+
+  /* Sticky nav gets a solid background once the page is scrolled. */
+  const nav = document.getElementById("nav");
+  function onScroll() {
+    if (window.scrollY > 24) {
+      nav.classList.add("scrolled");
+    } else {
+      nav.classList.remove("scrolled");
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Scroll-reveal animations via IntersectionObserver. */
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target); /* animate once */
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    revealElements.forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    /* Fallback for very old browsers: just show everything. */
+    revealElements.forEach(function (el) {
+      el.classList.add("in");
+    });
+  }
+
+  /* Current year in the footer. */
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+})();
+</script>
+
+</body>
+</html>
